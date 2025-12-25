@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Hockey Tickets</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0f0; text-align: center; }
+    .ticket { background: white; border: 2px solid #333; width: 400px; margin: 25px auto; padding: 20px; }
+    h1 { color: #cc0000; }
+    .logos { display: flex; justify-content: space-around; align-items: center; margin: 20px 0; }
+    .logos img { height: 80px; }
+    .holiday { color: #2e8b57; font-size: 150%; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="ticket">
+    <h1>🎟️ Hockey Night!</h1>
+    <div class="logos">
+      <img src="canucks_logo.svg" alt="Vancouver Canucks Logo">
+      <img src="penguins_logo.svg" alt="Pittsburgh Penguins Logo">
+    </div>
+    <p><strong>Team:</strong> Vancouver Canucks vs Pittsburgh Penguins</p>
+    <p><strong>Date:</strong> 3:00 p.m., Sunday, January 25, 2026</p>
+    <p><strong>Seats:</strong> Section 316, Row 1, Seats 5&amp;6</p>
+    <p class="holiday">Merry Christmas!</p>
+  </div>
+
+  <div id="snowman" style="width:100px;margin:14px auto;text-align:center;">
+    <img src="snowman.jpg" alt="Snowman" style="max-width:100%;height:auto;border-radius:6px;" />
+  </div>
+
+  <div id="countdown" style="width:400px;margin:8px auto;text-align:center;font-size:18px;color:#333;">
+    <strong>Countdown:</strong> <span id="countdown-text">Loading countdown...</span>
+  </div>
+
+  <script>
+    (function(){
+      // Target: Jan 25, 2026 at 15:00 local time
+      const target = new Date(2026, 0, 25, 15, 0, 0);
+      const el = document.getElementById('countdown-text');
+
+      function update(){
+        const now = new Date();
+        let diff = target - now;
+        if (diff <= 0) {
+          el.textContent = 'Event has passed.';
+          clearInterval(timer);
+          return;
+        }
+        const secs = Math.floor(diff/1000);
+        const days = Math.floor(secs / 86400);
+        const hours = Math.floor((secs % 86400) / 3600);
+        const mins = Math.floor((secs % 3600) / 60);
+        const seconds = secs % 60;
+        el.textContent = `${days}d ${hours}h ${mins}m ${seconds}s until the game!`;
+      }
+
+      update();
+      const timer = setInterval(update, 1000);
+    })();
+  </script>
+</body>
+</html>
